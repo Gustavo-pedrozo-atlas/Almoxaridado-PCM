@@ -1,50 +1,39 @@
 {
-  "name": "Almoxarifado PCM - Development Container",
+  "name": "Almoxarifado PCM - Backend API",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/flutter:1": {
-      "version": "3.24.0"
-    }
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
   "forwardPorts": [
     59835,
-    8080,
     5432
   ],
   "portsAttributes": {
     "59835": {
-      "label": "Backend AdonisJS",
+      "label": "Backend AdonisJS API",
       "onAutoForward": "notify"
-    },
-    "8080": {
-      "label": "Frontend Flutter Web",
-      "onAutoForward": "openBrowser"
     },
     "5432": {
       "label": "PostgreSQL Database",
       "onAutoForward": "silent"
     }
   },
-  "postCreateCommand": "npm install -g @adonisjs/cli && cd backend && npm install && cd ../frontend && flutter pub get",
+  "postCreateCommand": "npm install -g @adonisjs/cli && cd backend && npm install",
   "postStartCommand": "docker-compose up -d postgres",
   "customizations": {
     "vscode": {
       "extensions": [
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
-        "Dart-Code.flutter",
-        "Dart-Code.dart-code",
         "bradlc.vscode-tailwindcss",
         "ms-azuretools.vscode-docker",
         "formulahendry.auto-close-tag",
-        "formulahendry.auto-rename-tag"
+        "formulahendry.auto-rename-tag",
+        "adonisjs.adonisjs"
       ],
       "settings": {
         "editor.formatOnSave": true,
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "dart.previewFlutterUiGuides": true,
-        "dart.previewFlutterUiGuidesCustomTracking": true
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
       }
     }
   },
