@@ -1,0 +1,46 @@
+﻿import 'package:flutter/material.dart';
+
+class AppColors {
+  static const Color atlasBlueDark = Color(0xFF0B2540);
+  static const Color atlasBlue = Color(0xFF1F4F82);
+  static const Color atlasBlueSoft = Color(0xFF3F74A8);
+  static const Color atlasAccent = Color(0xFFEE7F24);
+  static const Color atlasAccentSoft = Color(0xFFF7B38C);
+  static const Color whiteIce = Color(0xFFF6F9FC);
+  static const Color grayLight = Color(0xFFD9E3EA);
+  static const Color graySurface = Color(0xFFF2F6FA);
+  static const Color graphite = Color(0xFF202B38);
+  static const Color charcoal = Color(0xFF2E3F52);
+  static const Color background = Color(0xFFF5F8FB);
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color card = Color(0xFFFFFFFF);
+  static const Color textPrimary = Color(0xFF0F172A);
+  static const Color textSecondary = Color(0xFF506174);
+  static const Color textHint = Color(0xFF718096);
+  static const Color textWhite = Color(0xFFFFFFFF);
+  static const Color border = Color(0xFFE2E8F0);
+  static const Color divider = Color(0xFFE2E8F0);
+  static const Color success = Color(0xFF2ECC71);
+  static const Color warning = Color(0xFFF0B429);
+  static const Color error = Color(0xFFE04444);
+  static const Color statusNormal = Color(0xFF2ECC71);
+  static const Color statusAttention = Color(0xFFF0B429);
+  static const Color statusCritical = Color(0xFFE04444);
+  static const Color primary = atlasBlue;
+  static const Color stockNormal = Color(0xFF1F8B4C);
+  static const Color stockMinimo = Color(0xFFF59E0B);
+  static const Color ajuste = Color(0xFF8B5CF6);
+  static const Color entrada = Color(0xFF10B981);
+  static const Color saida = Color(0xFFEF4444);
+  static const Color info = Color(0xFF3B82F6);
+  static const Color stockCritico = Color(0xFFEF4444);
+  static const Color chart1 = atlasBlue;
+  static const Color chart2 = success;
+  static const Color chart3 = atlasAccent;
+  static const Color chart4 = warning;
+  static const Color chart5 = Color(0xFF8B5CF6);
+  static const Color backgroundDark = Color(0xFF0D1624);
+  static const Color surfaceDark = Color(0xFF131D2F);
+  static const Color textDark = Color(0xFFF5F8FB);
+  static const Color inputDark = Color(0xFF1D2B41);
+}

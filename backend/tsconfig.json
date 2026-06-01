@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ESNext"],
+    "rootDir": "./",
+    "outDir": "./build",
+    "baseUrl": ".",
+    "paths": {
+      "#controllers/*": ["app/controllers/*.ts"],
+      "#middleware/*": ["app/middleware/*.ts"],
+      "#models/*": ["app/models/*.ts"],
+      "#validators/*": ["app/validators/*.ts"],
+      "#config/*": ["config/*.ts"],
+      "#start/*": ["start/*.ts"],
+      "#database/*": ["database/*.ts"],
+      "#tests/*": ["tests/*.ts"]
+    },
+    
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "rewriteRelativeImportExtensions": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["./**/*"],
+  "exclude": ["node_modules", "build"]
+}

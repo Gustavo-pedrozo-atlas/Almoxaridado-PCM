@@ -1,0 +1,87 @@
+name: almoxarifado_pcm
+description: Sistema de Almoxarifado PCM - Aplicativo Enterprise para Gestão de Estoque
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # UI
+  cupertino_icons: ^1.0.6
+  flutter_svg: ^2.0.9
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+  flutter_slidable: ^3.0.1
+
+  # State Management
+  flutter_riverpod: ^2.4.9
+  riverpod_annotation: ^2.3.3
+
+  # Network
+  dio: ^5.4.0
+  connectivity_plus: ^5.0.2
+  http: ^1.2.0
+
+  # Storage
+  shared_preferences: ^2.2.2
+  flutter_secure_storage: ^9.0.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Forms & Validation
+  flutter_form_builder: 10.3.0+2
+  form_builder_validators: 11.2.0
+  intl: 0.20.2
+  mask_text_input_formatter: ^2.9.0
+
+  # Charts
+  fl_chart: ^0.66.0
+
+
+  # PDF & Excel
+  pdf: ^3.10.7
+  printing: ^5.12.0
+  excel: ^4.0.2
+  path_provider: ^2.1.2
+
+  # Utils
+  uuid: ^4.3.3
+  logger: ^2.0.2+1
+  fluttertoast: ^8.2.4
+  pull_to_refresh: ^2.0.0
+  image_picker: ^1.0.7
+  permission_handler: ^11.3.0
+  url_launcher: ^6.2.4
+  device_info_plus: ^9.1.1
+
+  # Authentication
+  jwt_decoder: ^2.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.1
+  build_runner: ^2.4.8
+  riverpod_generator: ^2.3.9
+  hive_generator: ^2.0.1
+  json_serializable: ^6.7.1
+  mockito: ^5.4.4
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/logo/

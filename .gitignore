@@ -1,0 +1,55 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.env
+.env.*
+.DS_Store
+
+# AdonisJS / TypeScript
+/build
+/.tmp
+/.vscode
+/dist
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache
+.pub/
+build/
+ios/Flutter/Flutter.framework/
+ios/Flutter/Flutter.podspec
+ios/Pods/
+ios/Runner.xcworkspace/
+android/.gradle/
+android/app/build/
+android/build/
+
+# Misc
+*.iml
+.idea/
+.vscode/
+*.log
+*.sqlite3
+/tmp/
+**/tmp/
+
+# macOS
+*.DS_Store
+
+# Windows
+Thumbs.db
+
+# Generated files
+*.class
+*.jar
+*.war
+*.ear
