@@ -6,7 +6,7 @@
 /// Uso:
 /// ```dart
 /// // Em desenvolvimento, use a URL padrão ou passe via --dart-define:
-/// flutter run -d chrome --dart-define=API_URL=http://localhost:3333
+/// flutter run -d chrome --dart-define=API_URL=http://localhost:3334
 /// 
 /// // Em produção, configure a URL real da API:
 /// flutter run -d chrome --dart-define=API_URL=https://api.seudominio.com
@@ -14,10 +14,10 @@
 class ApiConfig {
   /// URL base da API
   /// - Pode ser sobrescrita via --dart-define=API_URL=<url>
-  /// - Valor padrão: http://localhost:3333
+  /// - Valor padrão: http://localhost:3334
   static const String _baseUrl = String.fromEnvironment(
     'API_URL',
-    defaultValue: 'http://localhost:3333',
+    defaultValue: 'http://localhost:3334',
   );
 
   /// Obtém a URL base da API

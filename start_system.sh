@@ -23,17 +23,17 @@ echo "[1/4] Verificando dependências... OK"
 echo ""
 
 # Iniciar backend AdonisJS
-echo "[2/4] Iniciando backend AdonisJS na porta 3333..."
+echo "[2/4] Iniciando backend AdonisJS na porta 3334..."
 gnome-terminal --title="Backend - Almoxarifado PCM" -- bash -c "cd backend && npm run dev" &
 BACKEND_PID=$!
 
 # Aguardar backend iniciar
-echo "[3/4] Aguardando backend iniciar (5 segundos)..."
-sleep 5
+echo "[3/4] Aguardando backend iniciar (8 segundos)..."
+sleep 8
 
 # Verificar se backend está rodando
-if ! netstat -tuln | grep -q ":3333"; then
-    echo "ERRO: Backend não iniciou na porta 3333!"
+if ! netstat -tuln | grep -q ":3334"; then
+    echo "ERRO: Backend não iniciou na porta 3334!"
     echo "Verifique se a porta está disponível."
     kill $BACKEND_PID 2>/dev/null
     exit 1
@@ -50,7 +50,7 @@ echo "================================================"
 echo "  SISTEMA INICIADO COM SUCESSO!"
 echo "================================================"
 echo ""
-echo "Backend:  http://localhost:3333"
+echo "Backend:  http://localhost:3334"
 echo "Frontend: http://localhost:8081"
 echo ""
 echo "Login padrão:"

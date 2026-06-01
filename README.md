@@ -38,8 +38,8 @@ Sistema de gestão de almoxarifado enterprise desenvolvido com **AdonisJS**, **F
    ```
 
 ### Acesso
-- **Frontend**: http://localhost:8080
-- **Backend**: http://localhost:3333
+- **Frontend**: http://localhost:8081
+- **Backend**: http://localhost:3334
 - **Login padrão**: `admin@pcm.com.br` / `admin123`
 
 ---

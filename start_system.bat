@@ -24,7 +24,7 @@ echo Iniciando backend AdonisJS...
 start "Backend" cmd /k "cd backend && npm run dev"
 
 echo Aguardando backend iniciar...
-timeout /t 5 /nobreak >nul
+timeout /t 8 /nobreak >nul
 
 echo Iniciando frontend...
 start "Frontend" cmd /k "cd frontend && flutter run -d chrome --web-port=8081"
@@ -34,7 +34,7 @@ echo ================================================
 echo   SISTEMA INICIADO!
 echo ================================================
 echo.
-echo Backend:  http://localhost:3333
+echo Backend:  http://localhost:3334
 echo Frontend: http://localhost:8081
 echo.
 echo Login: admin@pcm.com.br / admin123
