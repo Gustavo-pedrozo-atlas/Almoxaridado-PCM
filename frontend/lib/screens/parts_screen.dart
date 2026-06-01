@@ -14,7 +14,7 @@ class _PartsScreenState extends State<PartsScreen> {
   bool _isLoading = false;
   List<dynamic> _parts = [];
   String _searchQuery = '';
-  String _selectedCategory = '';
+  final String _selectedCategory = '';
   bool _showCriticalOnly = false;
   bool _showMinimumOnly = false;
 
@@ -62,74 +62,147 @@ class _PartsScreenState extends State<PartsScreen> {
     final descriptionController = TextEditingController();
     final quantityController = TextEditingController(text: '0');
     final minStockController = TextEditingController(text: '10');
+    final maxStockController = TextEditingController(text: '100');
     final locationController = TextEditingController();
-    
+    final shelfController = TextEditingController();
+    final supplierController = TextEditingController();
+    String? selectedCategoryId = '1';
+
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Nova Peça'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameController,
-                decoration: const InputDecoration(labelText: 'Nome'),
-              ),
-              TextField(
-                controller: descriptionController,
-                decoration: const InputDecoration(labelText: 'Descrição'),
-                maxLines: 2,
-              ),
-              TextField(
-                controller: quantityController,
-                decoration: const InputDecoration(labelText: 'Quantidade'),
-                keyboardType: TextInputType.number,
-              ),
-              TextField(
-                controller: minStockController,
-                decoration: const InputDecoration(labelText: 'Estoque Mínimo'),
-                keyboardType: TextInputType.number,
-              ),
-              TextField(
-                controller: locationController,
-                decoration: const InputDecoration(labelText: 'Localização'),
-              ),
-            ],
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Nova Peça'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: nameController,
+                  decoration: const InputDecoration(
+                    labelText: 'Nome *',
+                    prefixIcon: Icon(Icons.label),
+                  ),
+                ),
+                TextField(
+                  controller: descriptionController,
+                  decoration: const InputDecoration(
+                    labelText: 'Descrição',
+                    prefixIcon: Icon(Icons.description),
+                  ),
+                  maxLines: 3,
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: quantityController,
+                        decoration: const InputDecoration(
+                          labelText: 'Quantidade *',
+                          prefixIcon: Icon(Icons.inventory),
+                        ),
+                        keyboardType: TextInputType.number,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                        controller: minStockController,
+                        decoration: const InputDecoration(
+                          labelText: 'Est. Mínimo *',
+                          prefixIcon: Icon(Icons.remove_circle_outline),
+                        ),
+                        keyboardType: TextInputType.number,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: maxStockController,
+                  decoration: const InputDecoration(
+                    labelText: 'Estoque Máximo',
+                    prefixIcon: Icon(Icons.add_circle_outline),
+                  ),
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: locationController,
+                        decoration: const InputDecoration(
+                          labelText: 'Localização',
+                          prefixIcon: Icon(Icons.location_on),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: TextField(
+                        controller: shelfController,
+                        decoration: const InputDecoration(
+                          labelText: 'Prateleira',
+                          prefixIcon: Icon(Icons.shelves),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: supplierController,
+                  decoration: const InputDecoration(
+                    labelText: 'Fornecedor',
+                    prefixIcon: Icon(Icons.business),
+                  ),
+                ),
+              ],
+            ),
           ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancelar'),
+            ),
+            ElevatedButton.icon(
+              onPressed: () async {
+                Navigator.pop(context);
+                await _createPart(
+                  nameController.text,
+                  descriptionController.text,
+                  int.tryParse(quantityController.text) ?? 0,
+                  int.tryParse(minStockController.text) ?? 10,
+                  int.tryParse(maxStockController.text) ?? 100,
+                  locationController.text,
+                  shelfController.text,
+                  supplierController.text,
+                  selectedCategoryId,
+                );
+              },
+              icon: const Icon(Icons.save),
+              label: const Text('Salvar'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              await _createPart(
-                nameController.text,
-                descriptionController.text,
-                int.tryParse(quantityController.text) ?? 0,
-                int.tryParse(minStockController.text) ?? 10,
-                locationController.text,
-              );
-            },
-            child: const Text('Salvar'),
-          ),
-        ],
       ),
     );
   }
 
-  Future<void> _createPart(String name, String description, int quantity, int minStock, String location) async {
+  Future<void> _createPart(String name, String description, int quantity, int minStock, int maxStock, String location, String shelf, String supplier, String? categoryId) async {
     try {
       final result = await serviceLocator.partsService.createPart({
         'name': name,
         'description': description,
         'quantity': quantity,
         'minStock': minStock,
+        'maxStock': maxStock,
         'location': location,
-        'categoryId': '1', // Default category
+        'shelf': shelf,
+        'supplier': supplier,
+        'categoryId': categoryId,
       });
 
       if (mounted) {
@@ -164,7 +237,10 @@ class _PartsScreenState extends State<PartsScreen> {
     final descriptionController = TextEditingController(text: part['description'] ?? '');
     final quantityController = TextEditingController(text: (part['quantity'] ?? 0).toString());
     final minStockController = TextEditingController(text: (part['minStock'] ?? 10).toString());
+    final maxStockController = TextEditingController(text: (part['maxStock'] ?? 100).toString());
     final locationController = TextEditingController(text: part['location'] ?? '');
+    final shelfController = TextEditingController(text: part['shelf'] ?? '');
+    final supplierController = TextEditingController(text: part['supplier'] ?? '');
 
     showDialog(
       context: context,
@@ -181,21 +257,56 @@ class _PartsScreenState extends State<PartsScreen> {
               TextField(
                 controller: descriptionController,
                 decoration: const InputDecoration(labelText: 'Descrição'),
-                maxLines: 2,
+                maxLines: 3,
               ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: quantityController,
+                      decoration: const InputDecoration(labelText: 'Quantidade'),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                      controller: minStockController,
+                      decoration: const InputDecoration(labelText: 'Est. Mínimo'),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
               TextField(
-                controller: quantityController,
-                decoration: const InputDecoration(labelText: 'Quantidade'),
+                controller: maxStockController,
+                decoration: const InputDecoration(labelText: 'Estoque Máximo'),
                 keyboardType: TextInputType.number,
               ),
-              TextField(
-                controller: minStockController,
-                decoration: const InputDecoration(labelText: 'Estoque Mínimo'),
-                keyboardType: TextInputType.number,
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: locationController,
+                      decoration: const InputDecoration(labelText: 'Localização'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TextField(
+                      controller: shelfController,
+                      decoration: const InputDecoration(labelText: 'Prateleira'),
+                    ),
+                  ),
+                ],
               ),
+              const SizedBox(height: 8),
               TextField(
-                controller: locationController,
-                decoration: const InputDecoration(labelText: 'Localização'),
+                controller: supplierController,
+                decoration: const InputDecoration(labelText: 'Fornecedor'),
               ),
             ],
           ),
@@ -205,7 +316,7 @@ class _PartsScreenState extends State<PartsScreen> {
             onPressed: () => Navigator.pop(context),
             child: const Text('Cancelar'),
           ),
-          ElevatedButton(
+          ElevatedButton.icon(
             onPressed: () async {
               Navigator.pop(context);
               await _updatePart(
@@ -214,24 +325,31 @@ class _PartsScreenState extends State<PartsScreen> {
                 descriptionController.text,
                 int.tryParse(quantityController.text) ?? 0,
                 int.tryParse(minStockController.text) ?? 10,
+                int.tryParse(maxStockController.text) ?? 100,
                 locationController.text,
+                shelfController.text,
+                supplierController.text,
               );
             },
-            child: const Text('Atualizar'),
+            icon: const Icon(Icons.update),
+            label: const Text('Atualizar'),
           ),
         ],
       ),
     );
   }
 
-  Future<void> _updatePart(String id, String name, String description, int quantity, int minStock, String location) async {
+  Future<void> _updatePart(String id, String name, String description, int quantity, int minStock, int maxStock, String location, String shelf, String supplier) async {
     try {
       final result = await serviceLocator.partsService.updatePart(id, {
         'name': name,
         'description': description,
         'quantity': quantity,
         'minStock': minStock,
+        'maxStock': maxStock,
         'location': location,
+        'shelf': shelf,
+        'supplier': supplier,
       });
 
       if (mounted) {
@@ -355,132 +473,295 @@ class _PartsScreenState extends State<PartsScreen> {
                 )
               : LayoutBuilder(
                   builder: (context, constraints) {
-                    final isWide = constraints.maxWidth >= 900;
+                    final isWide = constraints.maxWidth >= 1200;
+                    final isMedium = constraints.maxWidth >= 800;
+                    int crossAxisCount;
+                    double childAspectRatio;
+                    
+                    if (isWide) {
+                      crossAxisCount = 3;
+                      childAspectRatio = 1.8;
+                    } else if (isMedium) {
+                      crossAxisCount = 2;
+                      childAspectRatio = 1.5;
+                    } else {
+                      crossAxisCount = 1;
+                      childAspectRatio = 2.2;
+                    }
+                    
                     return GridView.builder(
-                      padding: const EdgeInsets.all(18),
+                      padding: const EdgeInsets.all(16),
                       itemCount: _parts.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: isWide ? 3 : 1,
-                        crossAxisSpacing: 14,
-                        mainAxisSpacing: 14,
-                        childAspectRatio: isWide ? 3.7 : 4.6,
+                        crossAxisCount: crossAxisCount,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 16,
+                        childAspectRatio: childAspectRatio,
                       ),
                       itemBuilder: (context, index) {
                         final part = _parts[index];
                         final quantity = part['quantity'] as int? ?? 0;
                         final minStock = part['minStock'] as int? ?? 10;
+                        final maxStock = part['maxStock'] as int? ?? 100;
                         final isCritical = quantity <= minStock;
-                        final stockColor = isCritical ? AppColors.stockMinimo : AppColors.stockNormal;
+                        final isNearMinimum = quantity <= minStock * 1.5 && quantity > minStock;
+                        final stockColor = isCritical ? AppColors.stockMinimo : (isNearMinimum ? Colors.orange : AppColors.stockNormal);
+                        final stockPercentage = maxStock > 0 ? (quantity / maxStock * 100).clamp(0, 100) : 0.0;
 
-                        return Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: isCritical ? AppColors.stockMinimo.withAlpha(60) : Colors.transparent,
+                        return Card(
+                          elevation: 3,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            side: BorderSide(
+                              color: isCritical ? AppColors.stockMinimo.withAlpha(80) : Colors.transparent,
+                              width: 2,
                             ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withAlpha(8),
-                                blurRadius: 18,
-                                offset: const Offset(0, 8),
-                              ),
-                            ],
                           ),
-                          child: Row(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Header com ícone e nome
                               Container(
-                                width: 42,
-                                height: 42,
+                                padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withAlpha(28),
-                                  borderRadius: BorderRadius.circular(14),
+                                  color: isCritical 
+                                      ? AppColors.stockMinimo.withAlpha(20)
+                                      : AppColors.primary.withAlpha(10),
+                                  borderRadius: const BorderRadius.only(
+                                    topLeft: Radius.circular(12),
+                                    topRight: Radius.circular(12),
+                                  ),
                                 ),
-                                child: const Icon(Icons.inventory_2, color: AppColors.primary, size: 20),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                child: Row(
                                   children: [
-                                    Text(
-                                      part['name'] ?? 'Sem nome',
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w800,
-                                        color: AppColors.textPrimary,
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: isCritical 
+                                            ? AppColors.stockMinimo.withAlpha(40)
+                                            : AppColors.primary.withAlpha(30),
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                      child: Icon(
+                                        isCritical ? Icons.warning : Icons.inventory_2,
+                                        color: isCritical ? AppColors.stockMinimo : AppColors.primary,
+                                        size: 20,
+                                      ),
                                     ),
-                                    const SizedBox(height: 5),
-                                    Text(
-                                      part['categoryName'] ?? 'Sem categoria',
-                                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
-                                    ),
-                                    if (part['location'] != null && part['location'].toString().isNotEmpty) ...[
-                                      const SizedBox(height: 5),
-                                      Row(
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          const Icon(Icons.location_on, size: 13, color: AppColors.textSecondary),
-                                          const SizedBox(width: 3),
                                           Text(
-                                            part['location'] ?? '',
-                                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                                            part['name'] ?? 'Sem nome',
+                                            style: const TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.textPrimary,
+                                            ),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          if (part['categoryName'] != null)
+                                            Text(
+                                              part['categoryName'],
+                                              style: const TextStyle(
+                                                fontSize: 11,
+                                                color: AppColors.textSecondary,
+                                              ),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              
+                              // Corpo do card
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      // Descrição
+                                      if (part['description'] != null && part['description'].toString().isNotEmpty)
+                                        Text(
+                                          part['description'],
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            color: AppColors.textSecondary,
+                                          ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      
+                                      const SizedBox(height: 8),
+                                      
+                                      // Quantidade e status
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              const Text(
+                                                'Quantidade',
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  color: AppColors.textHint,
+                                                ),
+                                              ),
+                                              Text(
+                                                '$quantity UN',
+                                                style: TextStyle(
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: stockColor,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          if (isCritical)
+                                            Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.stockMinimo.withAlpha(30),
+                                                borderRadius: BorderRadius.circular(8),
+                                              ),
+                                              child: const Text(
+                                                'CRÍTICO',
+                                                style: TextStyle(
+                                                  fontSize: 9,
+                                                  color: AppColors.stockMinimo,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            )
+                                          else if (isNearMinimum)
+                                            Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                              decoration: BoxDecoration(
+                                                color: Colors.orange.withAlpha(30),
+                                                borderRadius: BorderRadius.circular(8),
+                                              ),
+                                              child: const Text(
+                                                'ATENÇÃO',
+                                                style: TextStyle(
+                                                  fontSize: 9,
+                                                  color: Colors.orange,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                      
+                                      const Spacer(),
+                                      
+                                      // Barra de progresso do estoque
+                                      Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                'Estoque: ${stockPercentage.toStringAsFixed(0)}%',
+                                                style: const TextStyle(
+                                                  fontSize: 10,
+                                                  color: AppColors.textHint,
+                                                ),
+                                              ),
+                                              Text(
+                                                'Min: $minStock | Max: $maxStock',
+                                                style: const TextStyle(
+                                                  fontSize: 9,
+                                                  color: AppColors.textHint,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 4),
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(4),
+                                            child: LinearProgressIndicator(
+                                              value: stockPercentage / 100,
+                                              backgroundColor: Colors.grey[200],
+                                              valueColor: AlwaysStoppedAnimation<Color>(
+                                                isCritical ? AppColors.stockMinimo : AppColors.primary,
+                                              ),
+                                              minHeight: 6,
+                                            ),
                                           ),
                                         ],
                                       ),
                                     ],
-                                  ],
+                                  ),
                                 ),
                               ),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    '$quantity UN',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 14,
-                                      color: stockColor,
+                              
+                              // Footer com informações adicionais
+                              if (part['location'] != null || part['shelf'] != null || part['supplier'] != null)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey[50],
+                                    borderRadius: const BorderRadius.only(
+                                      bottomLeft: Radius.circular(12),
+                                      bottomRight: Radius.circular(12),
                                     ),
                                   ),
-                                  if (isCritical) ...[
-                                    const SizedBox(height: 5),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.stockMinimo.withAlpha(40),
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      child: const Text(
-                                        'Crítico',
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          color: AppColors.stockMinimo,
-                                          fontWeight: FontWeight.w700,
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      if (part['location'] != null && part['location'].toString().isNotEmpty)
+                                        Row(
+                                          children: [
+                                            const Icon(Icons.location_on, size: 12, color: AppColors.textSecondary),
+                                            const SizedBox(width: 4),
+                                            Expanded(
+                                              child: Text(
+                                                part['location'],
+                                                style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                              PopupMenuButton<String>(
-                                onSelected: (value) {
-                                  if (value == 'edit') {
-                                    _showEditPartDialog(part);
-                                  } else if (value == 'delete') {
-                                    _confirmDeletePart(part['id'], part['name'] ?? '');
-                                  }
-                                },
-                                itemBuilder: (context) => [
-                                  const PopupMenuItem(value: 'edit', child: Text('Editar')),
-                                  const PopupMenuItem(value: 'delete', child: Text('Excluir')),
-                                ],
-                              ),
+                                      if (part['shelf'] != null && part['shelf'].toString().isNotEmpty)
+                                        Row(
+                                          children: [
+                                            const Icon(Icons.shelves, size: 12, color: AppColors.textSecondary),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              'Prateleira: ${part['shelf']}',
+                                              style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                                            ),
+                                          ],
+                                        ),
+                                      if (part['supplier'] != null && part['supplier'].toString().isNotEmpty)
+                                        Row(
+                                          children: [
+                                            const Icon(Icons.business, size: 12, color: AppColors.textSecondary),
+                                            const SizedBox(width: 4),
+                                            Expanded(
+                                              child: Text(
+                                                part['supplier'],
+                                                style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                    ],
+                                  ),
+                                ),
                             ],
                           ),
                         );
@@ -561,26 +842,3 @@ class _PartsScreenState extends State<PartsScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              setState(() {
-                _showCriticalOnly = false;
-                _showMinimumOnly = false;
-                _searchQuery = '';
-              });
-              _loadParts();
-            },
-            child: const Text('Limpar'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _loadParts();
-            },
-            child: const Text('Aplicar'),
-          ),
-        ],
-      ),
-    );
-  }
-}

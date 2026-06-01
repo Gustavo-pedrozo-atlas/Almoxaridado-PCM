@@ -104,7 +104,7 @@ class _UsersScreenState extends State<UsersScreen> {
                 obscureText: true,
               ),
               DropdownButtonFormField<String>(
-                value: selectedRole,
+                initialValue: selectedRole,
                 decoration: const InputDecoration(labelText: 'Função'),
                 items: const [
                   DropdownMenuItem(value: 'admin', child: Text('Administrador')),
@@ -247,12 +247,12 @@ class _UsersScreenState extends State<UsersScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _users.isEmpty
-              ? Center(
+              ? const Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.people_outlined, size: 64, color: AppColors.textHint),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       Text(
                         'Nenhum usuário cadastrado',
                         style: TextStyle(fontSize: 16, color: AppColors.textHint),

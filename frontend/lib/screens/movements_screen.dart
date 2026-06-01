@@ -119,7 +119,7 @@ class _MovementsScreenState extends State<MovementsScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     DropdownButtonFormField<String>(
-                      value: selectedType,
+                      initialValue: selectedType,
                       decoration: const InputDecoration(labelText: 'Tipo'),
                       items: const [
                         DropdownMenuItem(value: 'saida', child: Text('Saída')),
@@ -136,7 +136,7 @@ class _MovementsScreenState extends State<MovementsScreen> {
                       )
                     else
                       DropdownButtonFormField<String>(
-                        value: selectedPartId,
+                        initialValue: selectedPartId,
                         decoration: const InputDecoration(labelText: 'Peça'),
                         hint: const Text('Selecione uma peça'),
                         items: parts.map((part) {
@@ -316,12 +316,12 @@ class _MovementsScreenState extends State<MovementsScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _movements.isEmpty
-              ? Center(
+              ? const Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.swap_horiz_outlined, size: 64, color: AppColors.textHint),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       Text(
                         'Nenhuma movimentação registrada',
                         style: TextStyle(fontSize: 16, color: AppColors.textHint),
@@ -447,7 +447,7 @@ class _MovementsScreenState extends State<MovementsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<String>(
-              value: _selectedType.isNotEmpty ? _selectedType : null,
+              initialValue: _selectedType.isNotEmpty ? _selectedType : null,
               decoration: const InputDecoration(labelText: 'Tipo'),
               hint: const Text('Todos'),
               items: const [
@@ -459,7 +459,7 @@ class _MovementsScreenState extends State<MovementsScreen> {
               },
             ),
             DropdownButtonFormField<String>(
-              value: _selectedStatus.isNotEmpty ? _selectedStatus : null,
+              initialValue: _selectedStatus.isNotEmpty ? _selectedStatus : null,
               decoration: const InputDecoration(labelText: 'Status'),
               hint: const Text('Todos'),
               items: const [
