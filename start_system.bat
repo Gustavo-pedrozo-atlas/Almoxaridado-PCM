@@ -20,8 +20,8 @@ if %ERRORLEVEL% NEQ 0 (
     exit /b 1
 )
 
-echo Iniciando backend...
-start "Backend" cmd /k "cd backend && node server_express.js"
+echo Iniciando backend AdonisJS...
+start "Backend" cmd /k "cd backend && npm run dev"
 
 echo Aguardando backend iniciar...
 timeout /t 5 /nobreak >nul

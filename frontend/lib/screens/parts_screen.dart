@@ -538,12 +538,12 @@ class _PartsScreenState extends State<PartsScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _parts.isEmpty
-              ? Center(
+              ? const Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.inventory_2_outlined, size: 64, color: AppColors.textHint),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       Text(
                         'Nenhuma peça cadastrada',
                         style: TextStyle(fontSize: 16, color: AppColors.textHint),

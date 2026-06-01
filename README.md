@@ -76,11 +76,15 @@ Sistema de gestão de almoxarifado enterprise desenvolvido com **AdonisJS**, **F
 
 ```
 Sistema novo versão final/
-├── backend/                    # API Node.js/Express
-│   ├── server_express.js      # Servidor API
-│   ├── config/cors.ts         # Configuração CORS
-│   ├── .env                   # Variáveis de ambiente
-│   └── app/                   # Controllers, Models, Middleware
+├── backend/                    # API AdonisJS 6
+│   ├── bin/server.ts          # Servidor principal AdonisJS
+│   ├── ace.js                 # CLI do AdonisJS
+│   ├── adonisrc.ts            # Configuração do AdonisJS
+│   ├── config/                # Configurações (database, auth, cors)
+│   ├── app/                   # Controllers, Models, Middleware
+│   ├── database/              # Migrations, Seeders
+│   ├── start/                 # Rotas e inicialização
+│   └── .env.example           # Exemplo de variáveis de ambiente
 │
 ├── frontend/                   # Aplicação Flutter Web
 │   └── lib/
@@ -170,7 +174,8 @@ curl http://localhost:3333/parts \
 
 ### Backend
 - **Node.js** 20+
-- **Express.js** - Servidor HTTP
+- **AdonisJS 6** - Framework principal
+- **Lucid ORM** - ORM para banco de dados
 - **PostgreSQL** - Banco de dados
 - **JWT** - Autenticação
 - **bcrypt** - Hash de senhas

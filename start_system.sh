@@ -1,4 +1,4 @@
-. #!/bin/bash
+#!/bin/bash
 
 echo "================================================"
 echo "  SISTEMA ALMOXARIFADO PCM - INICIANDO"
@@ -22,9 +22,9 @@ fi
 echo "[1/4] Verificando dependências... OK"
 echo ""
 
-# Iniciar backend
-echo "[2/4] Iniciando backend na porta 3333..."
-gnome-terminal --title="Backend - Almoxarifado PCM" -- bash -c "cd backend && node server_express.js" &
+# Iniciar backend AdonisJS
+echo "[2/4] Iniciando backend AdonisJS na porta 3333..."
+gnome-terminal --title="Backend - Almoxarifado PCM" -- bash -c "cd backend && npm run dev" &
 BACKEND_PID=$!
 
 # Aguardar backend iniciar
@@ -38,12 +38,12 @@ if ! netstat -tuln | grep -q ":3333"; then
     kill $BACKEND_PID 2>/dev/null
     exit 1
 fi
-echo "Backend iniciado com sucesso!"
+echo "Backend AdonisJS iniciado com sucesso!"
 echo ""
 
 # Iniciar frontend
-echo "[4/4] Iniciando frontend Flutter Web na porta 8080..."
-gnome-terminal --title="Frontend - Almoxarifado PCM" -- bash -c "cd frontend && flutter run -d chrome --web-port=8080" &
+echo "[4/4] Iniciando frontend Flutter Web na porta 8081..."
+gnome-terminal --title="Frontend - Almoxarifado PCM" -- bash -c "cd frontend && flutter run -d chrome --web-port=8081" &
 
 echo ""
 echo "================================================"
@@ -51,7 +51,7 @@ echo "  SISTEMA INICIADO COM SUCESSO!"
 echo "================================================"
 echo ""
 echo "Backend:  http://localhost:3333"
-echo "Frontend: http://localhost:8080"
+echo "Frontend: http://localhost:8081"
 echo ""
 echo "Login padrão:"
 echo "  Email: admin@pcm.com.br"
