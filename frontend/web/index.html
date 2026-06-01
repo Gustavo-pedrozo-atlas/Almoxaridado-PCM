@@ -159,16 +159,7 @@
       }
     }, { passive: false });
 
-    // Service Worker para PWA
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('flutter_service_worker.js')
-        .then(function(registration) {
-          console.log('ServiceWorker registrado com sucesso:', registration);
-        })
-        .catch(function(error) {
-          console.log('Falha no registro do ServiceWorker:', error);
-        });
-    }
+    // Service Worker para PWA (carregado automaticamente pelo Flutter)
   </script>
 </body>
 </html>

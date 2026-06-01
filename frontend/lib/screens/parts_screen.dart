@@ -434,6 +434,86 @@ class _PartsScreenState extends State<PartsScreen> {
     }
   }
 
+  void _showSearchDialog() {
+    final controller = TextEditingController(text: _searchQuery);
+    
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Buscar Peças'),
+        content: TextField(
+          controller: controller,
+          decoration: const InputDecoration(
+            labelText: 'Nome ou descrição',
+            prefixIcon: Icon(Icons.search),
+          ),
+          autofocus: true,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              setState(() => _searchQuery = controller.text);
+              _loadParts();
+            },
+            child: const Text('Buscar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showFilterDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Filtros'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CheckboxListTile(
+              title: const Text('Apenas estoque crítico'),
+              value: _showCriticalOnly,
+              onChanged: (value) {
+                setState(() {
+                  _showCriticalOnly = value ?? false;
+                  if (_showCriticalOnly) _showMinimumOnly = false;
+                });
+              },
+            ),
+            CheckboxListTile(
+              title: const Text('Apenas estoque mínimo'),
+              value: _showMinimumOnly,
+              onChanged: (value) {
+                setState(() {
+                  _showMinimumOnly = value ?? false;
+                  if (_showMinimumOnly) _showCriticalOnly = false;
+                });
+              },
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _loadParts();
+            },
+            child: const Text('Aplicar'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -776,69 +856,4 @@ class _PartsScreenState extends State<PartsScreen> {
       ),
     );
   }
-
-  void _showSearchDialog() {
-    final controller = TextEditingController(text: _searchQuery);
-    
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Buscar Peças'),
-        content: TextField(
-          controller: controller,
-          decoration: const InputDecoration(
-            labelText: 'Nome ou descrição',
-            prefixIcon: Icon(Icons.search),
-          ),
-          autofocus: true,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              setState(() => _searchQuery = controller.text);
-              _loadParts();
-            },
-            child: const Text('Buscar'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showFilterDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Filtros'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CheckboxListTile(
-              title: const Text('Apenas estoque crítico'),
-              value: _showCriticalOnly,
-              onChanged: (value) {
-                setState(() {
-                  _showCriticalOnly = value ?? false;
-                  if (_showCriticalOnly) _showMinimumOnly = false;
-                });
-              },
-            ),
-            CheckboxListTile(
-              title: const Text('Apenas estoque mínimo'),
-              value: _showMinimumOnly,
-              onChanged: (value) {
-                setState(() {
-                  _showMinimumOnly = value ?? false;
-                  if (_showMinimumOnly) _showCriticalOnly = false;
-                });
-              },
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
+}
