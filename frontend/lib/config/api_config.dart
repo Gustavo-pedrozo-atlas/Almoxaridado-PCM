@@ -17,7 +17,7 @@ class ApiConfig {
   /// - Valor padrão: http://localhost:3334
   static const String _baseUrl = String.fromEnvironment(
     'API_URL',
-    defaultValue: 'http://localhost:3334',
+    defaultValue: 'http://localhost:59835',
   );
 
   /// Obtém a URL base da API

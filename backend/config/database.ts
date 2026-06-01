@@ -34,14 +34,12 @@ const dbConfig = defineConfig({
        * Emit SQL queries to the logger in development.
        */
       debug: app.inDev,
-      healthCheck: true,
       pool: {
         min: 2,
         max: 20,
         createTimeoutMillis: 10000,
         acquireTimeoutMillis: 30000,
         idleTimeoutMillis: 30000,
-        destroyTimeoutMillis: 5000,
         reapIntervalMillis: 1000,
         createRetryIntervalMillis: 2000,
       },
