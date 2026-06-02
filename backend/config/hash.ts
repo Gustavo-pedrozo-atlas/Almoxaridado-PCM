@@ -3,16 +3,23 @@ import { defineConfig, drivers } from '@adonisjs/core/hash'
 /**
  * Hashing configuration.
  *
- * This starter uses Node.js scrypt under the hood.
- * Node.js reference: https://nodejs.org/api/crypto.html#cryptoscryptpassword-salt-keylen-options-callback
+ * This starter uses bcrypt for compatibility with existing passwords.
  */
 const hashConfig = defineConfig({
   /**
    * Default hasher used by the application.
+   * Using bcrypt for compatibility with existing seeded passwords.
    */
-  default: 'scrypt',
+  default: 'bcrypt',
 
   list: {
+    /**
+     * Bcrypt hasher for compatibility with existing passwords.
+     */
+    bcrypt: drivers.bcrypt({
+      rounds: 10,
+    }),
+
     /**
      * Scrypt is memory-hard, which makes brute-force attacks more expensive.
      */

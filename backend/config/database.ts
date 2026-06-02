@@ -5,8 +5,9 @@ import { defineConfig } from '@adonisjs/lucid'
 const dbConfig = defineConfig({
   /**
    * Default connection used for all queries.
+   * Use 'pg' for PostgreSQL, 'sqlite' for SQLite.
    */
-  connection: env.get('DB_CONNECTION', 'sqlite'),
+  connection: env.get('DB_CONNECTION', 'pg'),
 
   /**
    * Pretty-print SQL debug output in development logs.
