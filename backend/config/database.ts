@@ -6,7 +6,7 @@ const dbConfig = defineConfig({
   /**
    * Default connection used for all queries.
    */
-  connection: 'pg',
+  connection: env.get('DB_CONNECTION', 'sqlite'),
 
   /**
    * Pretty-print SQL debug output in development logs.
@@ -15,24 +15,37 @@ const dbConfig = defineConfig({
 
   connections: {
     /**
-     * PostgreSQL connection (default for production).
+     * SQLite connection (default for development).
+     */
+    sqlite: {
+      client: 'better-sqlite3',
+      connection: {
+        filename: env.get('DB_DATABASE', app.tmpPath('db.sqlite3')),
+      },
+      useNullAsDefault: true,
+      migrations: {
+        naturalSort: true,
+        paths: ['database/migrations'],
+      },
+      debug: app.inDev,
+    },
+
+    /**
+     * PostgreSQL connection (for production).
      */
     pg: {
       client: 'pg',
       connection: {
-        host: env.get('DB_HOST'),
-        port: env.get('DB_PORT'),
-        user: env.get('DB_USER'),
-        password: env.get('DB_PASSWORD'),
-        database: env.get('DB_DATABASE'),
+        host: env.get('DB_HOST', 'localhost'),
+        port: env.get('DB_PORT', 5432),
+        user: env.get('DB_USER', 'postgres'),
+        password: env.get('DB_PASSWORD', ''),
+        database: env.get('DB_DATABASE', 'almoxarifado_pcm'),
       },
       migrations: {
         naturalSort: true,
         paths: ['database/migrations'],
       },
-      /**
-       * Emit SQL queries to the logger in development.
-       */
       debug: app.inDev,
       pool: {
         min: 2,
@@ -43,22 +56,6 @@ const dbConfig = defineConfig({
         reapIntervalMillis: 1000,
         createRetryIntervalMillis: 2000,
       },
-    },
-
-    /**
-     * SQLite connection (for testing/development fallback).
-     */
-    sqlite: {
-      client: 'better-sqlite3',
-      connection: {
-        filename: app.tmpPath('db.sqlite3'),
-      },
-      useNullAsDefault: true,
-      migrations: {
-        naturalSort: true,
-        paths: ['database/migrations'],
-      },
-      debug: app.inDev,
     },
 
     /**

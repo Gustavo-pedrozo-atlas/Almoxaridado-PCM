@@ -9,6 +9,8 @@
 |
 */
 
+console.log('BOOT 0: Loading debug_bootstrap...');
+await import('#start/debug_bootstrap')
 console.log('BOOT 1: bin/server.ts started');
 
 await import('reflect-metadata')

@@ -1,5 +1,11 @@
 import router from '@adonisjs/core/services/router'
 
+// Health check route
+router.get('/health', async () => {
+  console.log('Health check called')
+  return { status: 'ok', timestamp: new Date().toISOString() }
+})
+
 const AuthController = () => import('#controllers/auth_controller')
 const UsersController = () => import('#controllers/users_controller')
 const PartsController = () => import('#controllers/parts_controller')

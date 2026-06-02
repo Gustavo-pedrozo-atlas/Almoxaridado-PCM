@@ -1,39 +1,58 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import { User } from '#models/user'
 import Hash from '@adonisjs/core/services/hash'
-import { randomUUID } from 'crypto'
 import env from '#start/env'
 import { DateTime } from 'luxon'
 
-const JWT_SECRET = env.get('JWT_SECRET', 'your-super-secret-jwt-key')
 const JWT_EXPIRES_IN = env.get('JWT_EXPIRES_IN', '15m')
 const MAX_LOGIN_ATTEMPTS = parseInt(env.get('MAX_LOGIN_ATTEMPTS', '5'))
 const LOGIN_LOCKOUT_MINUTES = parseInt(env.get('LOGIN_LOCKOUT_MINUTES', '15'))
 
 export default class AuthController {
   async login({ request, response }: HttpContext) {
-    const { email, password } = request.only(['email', 'password'])
+    // eslint-disable-next-line no-console
+    console.log('=== LOGIN ATTEMPT ===')
     
-    // Validate required fields
+    const email = request.input('email')
+    const password = request.input('password')
+    
+    // eslint-disable-next-line no-console
+    console.log('Email:', email)
+    // eslint-disable-next-line no-console
+    console.log('Password:', password ? '***' : 'empty')
+    
     if (!email || !password) {
-      return response.badRequest({
-        message: 'Email e senha são obrigatórios'
-      })
+      return response.badRequest({ message: 'Email e senha são obrigatórios' })
     }
 
-    const ipAddress = request.ip()
-
     try {
+      // eslint-disable-next-line no-console
+      console.log('Step 1: Looking for user with email:', email)
+      
+      // Find user by email
       const user = await User.findBy('email', email)
+      
+      // eslint-disable-next-line no-console
+      console.log('Step 2: User found:', user ? 'yes' : 'no')
+      
+      if (!user) {
+        return response.unauthorized({ message: 'Credenciais inválidas' })
+      }
+      
+      // eslint-disable-next-line no-console
+      console.log('Step 3: User details:', { id: user.id, email: user.email, isActive: user.isActive })
 
-      if (!user || user.deletedAt) {
+      // Check if user is deleted
+      if (user.deletedAt) {
         return response.unauthorized({ message: 'Credenciais inválidas' })
       }
 
+      // Check if user is active
       if (!user.isActive) {
         return response.forbidden({ message: 'Usuário inativo. Contate o administrador.' })
       }
 
+      // Check if user is locked due to multiple failed attempts
       if (user.lockedUntil && user.lockedUntil.toMillis() > Date.now()) {
         const lockMinutes = Math.ceil((user.lockedUntil.toMillis() - Date.now()) / 60000)
         return response.tooManyRequests({
@@ -41,11 +60,19 @@ export default class AuthController {
         })
       }
 
+      // Verify password
+      // eslint-disable-next-line no-console
+      console.log('Step 4: Verifying password...')
       const isValidPassword = await Hash.verify(user.password, password)
+      
+      // eslint-disable-next-line no-console
+      console.log('Step 5: Password valid:', isValidPassword)
 
       if (!isValidPassword) {
+        // Increment failed attempts
         user.failedAttempts += 1
 
+        // Lock user after max attempts
         if (user.failedAttempts >= MAX_LOGIN_ATTEMPTS) {
           const lockoutMs = LOGIN_LOCKOUT_MINUTES * 60 * 1000
           user.lockedUntil = DateTime.fromMillis(Date.now() + lockoutMs)
@@ -59,12 +86,12 @@ export default class AuthController {
         })
       }
 
+      // Reset failed attempts and lock on successful login
       user.failedAttempts = 0
       user.lockedUntil = null
       await user.save()
 
-      // Generate a simple token (base64 encoded JSON)
-      // Note: For production, consider using a proper JWT library
+      // Generate access token (base64 encoded JSON - simple implementation)
       const tokenPayload = JSON.stringify({
         id: user.id,
         email: user.email,
@@ -73,7 +100,7 @@ export default class AuthController {
       })
       const token = Buffer.from(tokenPayload).toString('base64')
       
-      // Generate a simple refresh token (could be improved)
+      // Generate refresh token
       const refreshTokenPayload = JSON.stringify({
         id: user.id,
         type: 'refresh',
@@ -81,6 +108,9 @@ export default class AuthController {
       })
       const refreshToken = Buffer.from(refreshTokenPayload).toString('base64')
 
+      // eslint-disable-next-line no-console
+      console.log('Login successful for user:', email)
+      
       return response.ok({
         message: 'Login realizado com sucesso',
         data: {
@@ -97,6 +127,8 @@ export default class AuthController {
         },
       })
     } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Login error:', error)
       return response.internalServerError({ message: 'Erro ao processar login' })
     }
   }
@@ -105,7 +137,7 @@ export default class AuthController {
     return response.ok({ message: 'Logout realizado com sucesso' })
   }
 
-  async refreshToken({ request, response }: HttpContext) {
+  async refreshToken({ response }: HttpContext) {
     return response.ok({
       message: 'Token atualizado com sucesso',
       data: { token: 'new-token', expiresIn: JWT_EXPIRES_IN },
