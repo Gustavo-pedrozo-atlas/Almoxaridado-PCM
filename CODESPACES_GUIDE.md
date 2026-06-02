@@ -32,33 +32,31 @@ Quando você abre um Codespace:
 
 1. **Container é criado** com:
    - Node.js 20
-   - Flutter 3.24
    - Docker
-   - VS Code extensions
+   - VS Code extensions (ESLint, Prettier, AdonisJS)
 
 2. **Dependências são instaladas**:
    - Backend: `npm install`
-   - Frontend: `flutter pub get`
 
 3. **PostgreSQL é iniciado** via Docker
 
 4. **Portas são abertas automaticamente**:
-   - 59835 → Backend AdonisJS
-   - 8080 → Frontend Flutter Web
+   - 59835 → Backend AdonisJS API
    - 5432 → PostgreSQL
 
 ---
 
 ## 🌐 Acessando o Sistema
 
-Após a inicialização, você verá mensagens como:
+Após a inicialização, você verá:
 
 ```
-📱 Frontend: https://seu-usuario-almoxarifado-8080.app.github.dev
-🔌 Backend: https://seu-usuario-almoxarifado-59835.app.github.dev
+ Backend: https://seu-usuario-almoxarifado-59835.app.github.dev
 ```
 
-**Clique nestes links para acessar o sistema!**
+**Clique neste link para acessar a API!**
+
+> **Nota:** O frontend Flutter Web deve ser executado localmente. Consulte o README.md para instruções.
 
 ---
 
@@ -86,17 +84,6 @@ npm run seed
 
 # Ver logs
 tail -f backend/logs/app.log
-```
-
-### Frontend
-
-```bash
-# Iniciar frontend web
-cd frontend
-flutter run -d web-server --web-port=8080 --web-hostname=0.0.0.0
-
-# Hot reload (pressione 'r' no terminal)
-# Hot restart (pressione 'R' no terminal)
 ```
 
 ### Banco de Dados

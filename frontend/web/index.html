@@ -125,24 +125,52 @@
   <!-- Flutter container -->
   <div id="flutter-container"></div>
 
-  <!-- Scripts do Flutter -->
-  <script src="flutter.js" defer></script>
+  <!-- Flutter Bootstrap - Required for Flutter Web -->
+  <script src="flutter_bootstrap.js" defer></script>
   <script>
-    // Remover loading screen quando Flutter estiver pronto
+    // Forçar remoção do loading após 15 segundos (fallback de segurança)
+    var loadingForcedHide = setTimeout(function() {
+      var loading = document.getElementById('loading');
+      if (loading && loading.style.display !== 'none') {
+        console.warn('Flutter loading timeout - forcing hide');
+        loading.classList.add('hidden');
+        setTimeout(function() {
+          loading.style.display = 'none';
+        }, 300);
+      }
+    }, 15000);
+
+    // Monitorar carregamento do Flutter
     window.addEventListener('load', function() {
+      console.log('Window loaded - waiting for Flutter...');
       var loading = document.getElementById('loading');
       
-      _flutter.loader.load({
-        onEntrypointInitialized: function(api) {
-          // Esconder loading após um pequeno delay para smooth transition
-          setTimeout(function() {
+      // Verificar se o flutter_bootstrap.js foi carregado
+      if (typeof _flutter === 'undefined' || !_flutter.buildConfig) {
+        console.error('Flutter buildConfig not available - flutter_bootstrap.js may not have loaded');
+        if (loading) {
+          loading.innerHTML = '<div style="color: white; text-align: center;">Erro: Flutter não carregou. Verifique se flutter_bootstrap.js existe.</div>';
+        }
+        return;
+      }
+      
+      console.log('Flutter buildConfig available:', _flutter.buildConfig);
+      
+      // O flutter_bootstrap.js já chama _flutter.loader.load() automaticamente
+      // Apenas monitoramos o carregamento
+      var checkFlutterLoaded = setInterval(function() {
+        if (window.flutterAppLoaded) {
+          console.log('Flutter app loaded - hiding loading');
+          clearInterval(checkFlutterLoaded);
+          clearTimeout(loadingForcedHide);
+          if (loading) {
             loading.classList.add('hidden');
             setTimeout(function() {
               loading.style.display = 'none';
             }, 300);
-          }, 500);
+          }
         }
-      });
+      }, 500);
     });
 
     // Prevenir zoom em dispositivos móveis
