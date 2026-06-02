@@ -13,6 +13,14 @@ const LOGIN_LOCKOUT_MINUTES = parseInt(env.get('LOGIN_LOCKOUT_MINUTES', '15'))
 export default class AuthController {
   async login({ request, response }: HttpContext) {
     const { email, password } = request.only(['email', 'password'])
+    
+    // Validate required fields
+    if (!email || !password) {
+      return response.badRequest({
+        message: 'Email e senha são obrigatórios'
+      })
+    }
+
     const ipAddress = request.ip()
 
     try {
@@ -55,6 +63,8 @@ export default class AuthController {
       user.lockedUntil = null
       await user.save()
 
+      // Generate a simple token (base64 encoded JSON)
+      // Note: For production, consider using a proper JWT library
       const tokenPayload = JSON.stringify({
         id: user.id,
         email: user.email,
@@ -62,6 +72,14 @@ export default class AuthController {
         exp: Date.now() + parseInt(JWT_EXPIRES_IN) * 60 * 1000,
       })
       const token = Buffer.from(tokenPayload).toString('base64')
+      
+      // Generate a simple refresh token (could be improved)
+      const refreshTokenPayload = JSON.stringify({
+        id: user.id,
+        type: 'refresh',
+        exp: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days
+      })
+      const refreshToken = Buffer.from(refreshTokenPayload).toString('base64')
 
       return response.ok({
         message: 'Login realizado com sucesso',
@@ -74,6 +92,7 @@ export default class AuthController {
             avatarUrl: user.avatarUrl,
           },
           token,
+          refreshToken,
           expiresIn: JWT_EXPIRES_IN,
         },
       })

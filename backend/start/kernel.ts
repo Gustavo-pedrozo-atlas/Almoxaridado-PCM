@@ -1,13 +1,6 @@
 import router from '@adonisjs/core/services/router'
 
 /**
- * Kernel middleware are always run on every HTTP request
- */
-router.use([
-  () => import('@adonisjs/cors/cors_middleware'),
-])
-
-/**
  * Global middleware: applied to every request
  */
 router.use([
