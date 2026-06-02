@@ -2,6 +2,7 @@
 /// 
 /// Estes dados permitem visualizar o sistema sem backend real.
 /// São usados apenas para desenvolvimento visual e testes de UI.
+library;
 
 class MockData {
   // ==================== USUÁRIOS ====================

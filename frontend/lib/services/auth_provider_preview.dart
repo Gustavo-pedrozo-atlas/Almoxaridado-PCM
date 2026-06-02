@@ -1,6 +1,5 @@
 import 'dart:async';
 import '../data/mock_data.dart';
-import '../config/app_mode.dart';
 
 /// AuthProvider para modo WEB_PREVIEW
 /// 

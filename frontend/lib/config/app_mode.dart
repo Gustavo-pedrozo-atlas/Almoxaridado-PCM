@@ -15,6 +15,7 @@
 /// - Não requer PostgreSQL
 /// - Plugins nativos são substituídos por versões web
 /// - Ideal para desenvolvimento visual em computadores sem Developer Mode
+library;
 
 class AppMode {
   /// Modo de execução atual
